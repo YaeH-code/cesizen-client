@@ -21,17 +21,17 @@ COPY nginx/default.conf $NGINX_CONF_PATH/
 COPY --from=builder /app/CesiZen-Client/dist $APP_ROOT_PATH
 
 # Security hardening
+RUN mkdir -p /var/cache/nginx/proxy_temp /var/run/nginx \ 
+  && chown -R nginx:nginx $APP_ROOT_PATH /var/cache/nginx /var/run/nginx \
+  && chmod -R 755 $APP_ROOT_PATH /var/cache/nginx /var/run/nginx \
+  && find $APP_ROOT_PATH -type f -exec chmod 644 {} \;
+
+# RUN mkdir -p /var/cache/nginx/proxy_temp /var/run/nginx
+# RUN chown -R nginx:nginx $APP_ROOT_PATH /var/cache/nginx /var/run/nginx
+# RUN chmod -R 755 $APP_ROOT_PATH /var/cache/nginx /var/run/nginx
+# RUN find $APP_ROOT_PATH -type f -exec chmod 644 {} \;
+
 USER nginx:nginx
-
-#RUN mkdir -p /var/cache/nginx /var/run \ 
-#  && chown -R nginx:nginx $APP_ROOT_PATH /var/cache/nginx /var/run \
-#  && chmod -R 755 $APP_ROOT_PATH /var/cache/nginx /var/run \
-#  && find $APP_ROOT_PATH -type f -exec chmod 644 {} \;
-
-RUN mkdir -p /var/cache/nginx/proxy_temp /var/run/nginx
-RUN chown -R nginx:nginx $APP_ROOT_PATH /var/cache/nginx /var/run/nginx
-RUN chmod -R 755 $APP_ROOT_PATH /var/cache/nginx /var/run/nginx
-RUN find $APP_ROOT_PATH -type f -exec chmod 644 {} \;
 
 HEALTHCHECK --interval=30s --timeout=3s \
   CMD curl -f http://localhost/ || exit 1
