@@ -22,9 +22,9 @@ COPY --from=builder /app/CesiZen-Client/dist $APP_ROOT_PATH
 
 # Security hardening
 RUN mkdir -p /var/cache/nginx/proxy_temp /var/run/nginx \
-  && chown -R nginx:nginx /usr/share/nginx/html /var/cache/nginx /var/run/nginx \
+  && chown -R nginx:nginx $APP_ROOT_PATH /var/cache/nginx /var/run/nginx \
   && chmod -R 755 $APP_ROOT_PATH /var/cache/nginx /var/run/nginx \
-  && find /usr/share/nginx/html -type f -exec chmod 644 {} \;
+  && find $APP_ROOT_PATH -type f -exec chmod 644 {} \;
 
 # RUN mkdir -p /var/cache/nginx/proxy_temp /var/run/nginx
 # RUN chown -R nginx:nginx $APP_ROOT_PATH /var/cache/nginx /var/run/nginx
