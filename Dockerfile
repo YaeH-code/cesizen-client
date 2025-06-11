@@ -23,6 +23,7 @@ COPY --from=builder /app/CesiZen-Client/dist $APP_ROOT_PATH
 # Security hardening
 RUN chown -R nginx:nginx $APP_ROOT_PATH && \
   chmod -R 755 $APP_ROOT_PATH && \
+  chown -R nginx:nginx /var/cache/nginx && \
   find $APP_ROOT_PATH -type f -exec chmod 644 {} \;
 
 USER nginx:nginx
