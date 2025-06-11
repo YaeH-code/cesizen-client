@@ -21,14 +21,20 @@ COPY nginx/default.conf $NGINX_CONF_PATH/
 COPY --from=builder /app/CesiZen-Client/dist $APP_ROOT_PATH
 
 # Security hardening
-RUN chown -R nginx:nginx $APP_ROOT_PATH && \
-  chmod -R 755 $APP_ROOT_PATH && \
-  chown -R nginx:nginx /var/cache/nginx && \
-  find $APP_ROOT_PATH -type f -exec chmod 644 {} \;
+RUN mkdir -p /var/cache/nginx/proxy_temp /var/run/nginx \ 
+  && chown -R nginx:nginx $APP_ROOT_PATH /var/cache/nginx /var/run/nginx \
+  && chmod -R 755 $APP_ROOT_PATH /var/cache/nginx /var/run/nginx \
+  && find $APP_ROOT_PATH -type f -exec chmod 644 {} \;
+
+# RUN mkdir -p /var/cache/nginx/proxy_temp /var/run/nginx
+# RUN chown -R nginx:nginx $APP_ROOT_PATH /var/cache/nginx /var/run/nginx
+# RUN chmod -R 755 $APP_ROOT_PATH /var/cache/nginx /var/run/nginx
+# RUN find $APP_ROOT_PATH -type f -exec chmod 644 {} \;
 
 USER nginx:nginx
 
 HEALTHCHECK --interval=30s --timeout=3s \
   CMD curl -f http://localhost/ || exit 1
 
-EXPOSE 8080
+EXPOSE 80
+
