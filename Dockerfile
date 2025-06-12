@@ -27,6 +27,3 @@ RUN mkdir -p /var/cache/nginx /var/run /var/log/nginx \
     && chmod -R 755 $APP_ROOT_PATH /var/cache/nginx /var/run $NGINX_LOG_PATH
 
 USER nginx
-
-HEALTHCHECK --interval=30s --timeout=3s \
-  CMD curl -f http://localhost/ || exit 1
