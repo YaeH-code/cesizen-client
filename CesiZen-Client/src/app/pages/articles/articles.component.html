@@ -16,16 +16,16 @@
                role="button">
               <img class="img-article" [src]="article.imageSrc" alt="img-article" />
               <div class="article-div font-seconde">
-                <div *ngIf="activeIndex === i; else elseBlock" class="article-description">
-                  {{ article.description }}
-                </div>
-                <ng-template #elseBlock>
-                  <div>
-                    « {{ article.title }} »<br>
-                    <span class="article-author">
-                      auteur: {{ article.author }}
-                    </span>
+                  <div *ngIf="activeIndex === i; else elseBlock" class="article-description" [innerHTML]="article.description">
+                      {{ article.description }}
                   </div>
+                <ng-template #elseBlock>
+                    <div [innerHTML]="article.title">
+                        « {{ article.title }} »<br>
+                                               <span class="article-author" [innerHTML]="article.author">
+                                                   auteur: {{ article.author }}
+                                               </span>
+                    </div>
                 </ng-template>
               </div>
             </a>
@@ -42,11 +42,11 @@
                role="button">
               <div class="card-category">
                 <div class="img-card">
-                   <!--<img class="h-auto max-w-full rounded-lg cards-categories" [src]="category.imageSrc" onerror="/assets/default.jpg" alt="img-category" />-->
-                   <img class="h-auto max-w-full rounded-lg cards-categories" [src]="category.imageSrc" onerror="/assets/default.jpg" alt="img-category" />
+                   <!--<img class="cards-categories h-auto max-w-full rounded-lg" [src]="category.imageSrc" onerror="/assets/default.jpg" alt="img-category" />-->
+                   <img class="cards-categories h-auto max-w-full rounded-lg" [src]="category.imageSrc" onerror="/assets/default.jpg" alt="img-category" />
                 </div>
                 <div class="category-name-box">
-                  <h3 class="category-name">{{ category.name }}</h3>
+                    <h3 class="category-name" [innerHTML]="category.name">{{ category.name }}</h3>
                 </div>
               </div>
             </a>

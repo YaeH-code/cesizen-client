@@ -1,5 +1,5 @@
 <div>
-  <h1 class="h1-primary">{{ categoryName }}</h1>
+    <h1 class="h1-primary" [innerHTML]="categoryName">{{ categoryName }}</h1>
   <ng-container *ngIf="(articles$ | async) as articles; else notFound">
       <div *ngIf="articles!.length > 0; else notFound" class="container grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
           <div *ngFor="let article of articles" class="box-div-articles article-wrapper">
@@ -10,7 +10,7 @@
                   <div class="img-container">
                       <img [src]="article.imageSrc" (error)="onImgError($event)" alt="{{ article.imagePath }}" />
                   </div>
-                  <h1 class="h1-articleByCategory-title">{{ article.title }}</h1>
+                  <h1 class="h1-articleByCategory-title" [innerHTML]="article.title">{{ article.title }}</h1>
                   <div class="description-box">
                       <div>
                           <h2>Description :</h2>
@@ -19,7 +19,7 @@
                           <span class="">Author: {{ article.author }}</span>
                       </div>
                   </div>
-                  <div class="content mb">
+                  <div class="content mb" [innerHTML]="article.description">
                       <p>
                           {{ article.description }}
                       </p>
