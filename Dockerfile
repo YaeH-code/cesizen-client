@@ -22,12 +22,8 @@ COPY nginx/default.conf $NGINX_CONF_PATH/
 COPY --from=builder /app/CesiZen-Client/dist $APP_ROOT_PATH
 
 # Security hardening
-RUN mkdir -p /var/cache/nginx /var/run \
+RUN mkdir -p /var/cache/nginx /var/run /var/log/nginx \
     && chown -R nginx:nginx $APP_ROOT_PATH /var/cache/nginx /var/run $NGINX_LOG_PATH \
-    && chmod -R 755 $APP_ROOT_PATH /var/cache/nginx /var/run $NGINX_LOG_PATH \
-    && find $APP_ROOT_PATH -type f -exec chmod 644 {} \;
+    && chmod -R 755 $APP_ROOT_PATH /var/cache/nginx /var/run $NGINX_LOG_PATH
 
 USER nginx
-
-HEALTHCHECK --interval=30s --timeout=3s \
-  CMD curl -f http://localhost/ || exit 1

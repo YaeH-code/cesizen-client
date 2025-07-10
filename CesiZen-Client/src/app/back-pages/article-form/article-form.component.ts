@@ -208,10 +208,7 @@ export class ArticleFormComponent implements OnInit {
   }
 
   isSubmitDisabled(): boolean {
-    return this.articleForm.invalid
-      || this.uploading
-      || this.uploadedImages.length === 0
-      || !this.uploadedImages.every(img => img && img.title);
+    return this.articleForm.invalid;
   }
 
 }

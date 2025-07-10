@@ -1,6 +1,6 @@
 <div class="main-box">
     <div class="box-div-connexion">
-        <h1 class="h1-form-title" *ngIf="exercise">{{ exercise.title }}</h1>
+        <h1 class="h1-form-title" *ngIf="exercise" [innerHTML]="exercise.title">{{ exercise.title }}</h1>
         <div class="row">
             <p>Le temps de l'exercice - {{ overallTime() }}</p>
             <button (click)="startCountdown()" [disabled]="isRunning()">

@@ -154,8 +154,9 @@ jobs:
           # Actions cache storage backend
           # If cached layers exist from previous builds, they will be used
           # to speed up the current build
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          # cache-from: type=gha
+          # cache-to: type=gha,mode=max
+          no-cache: true
           github-token: ${{ secrets.DOCKERHUB_TOKEN }}
       # Step 4: Check Image Exist
       - name: Check Image
