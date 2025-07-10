@@ -19,7 +19,7 @@ ENV NGINX_CONF_PATH=$NGINX_ROOT_PATH/conf.d
 COPY nginx/nginx.conf $NGINX_ROOT_PATH/
 COPY nginx/default.conf $NGINX_CONF_PATH/
 # Copy build artifacts from builder
-COPY --from=builder /app/CesiZen-Client/dist $APP_ROOT_PATH
+COPY --from=builder /app/CesiZen-Client/dist/cesi-client/browser $APP_ROOT_PATH
 
 # Security hardening
 RUN mkdir -p /var/cache/nginx /var/run /var/log/nginx \
