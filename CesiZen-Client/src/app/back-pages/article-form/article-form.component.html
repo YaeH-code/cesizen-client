@@ -39,7 +39,7 @@
 
 
 
-        <div>
+        <!-- <div>
             <h3>Images à ajouter:</h3>
             <div *ngFor="let image of uploadedImages; let i = index" style="display: flex; align-items: center; margin-bottom: 10px;">
                 <img [src]="image.url" alt="Image {{ i + 1 }}" style="max-width: 100px; max-height: 100px; margin-right: 10px;">
@@ -64,7 +64,7 @@
             </div>
             <div *ngIf="uploadError" style="color: red;">{{ uploadError }}</div>
             <div *ngIf="uploading">Traitement des images...</div>
-        </div>
+        </div> -->
 
         <div *ngIf="mainImagePath">
             <p>Image principale sélectionnée :</p>

@@ -164,8 +164,8 @@ export class ArticleFormComponent implements OnInit {
 
   onSubmit(): void {
     if (this.articleForm?.valid && this.uploadedImages.length > 0 && this.uploadedImages.every(img => img.title)) {
-      this.uploadAndProcessImages().then(processedImages => {
-        if (processedImages.length > 0) {
+      //this.uploadAndProcessImages().then(processedImages => {
+      //  if (processedImages.length > 0) {
           const title = this.articleForm.value.title ? this.articleForm.value.title : ''; // Fournir une valeur par défaut
           const description = this.articleForm.value.description ? this.articleForm.value.description : '';
           const author = this.articleForm.value.author ? this.articleForm.value.author : '';
@@ -182,7 +182,7 @@ export class ArticleFormComponent implements OnInit {
             new Date(),
             imagePath,
             undefined,
-            processedImages,
+            undefined,
             categories
           );
 
@@ -196,16 +196,18 @@ export class ArticleFormComponent implements OnInit {
               this.uploadError = 'Erreur lors de la création de l\'article.';
             }
           });
-        }
-      });
-    } else {
-      if (this.uploadedImages.length === 0) {
-        this.uploadError = 'Veuillez sélectionner au moins une image.';
-      } else if (!this.uploadedImages.every(img => img.title)) {
-        this.uploadError = 'Veuillez ajouter un titre pour chaque image.';
-      }
     }
-  }
+  //}
+      
+}
+    //else {
+    //  if (this.uploadedImages.length === 0) {
+    //    this.uploadError = 'Veuillez sélectionner au moins une image.';
+    //  } else if (!this.uploadedImages.every(img => img.title)) {
+    //    this.uploadError = 'Veuillez ajouter un titre pour chaque image.';
+    //  }
+    //}
+  
 
   isSubmitDisabled(): boolean {
     return this.articleForm.invalid
