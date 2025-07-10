@@ -23,10 +23,10 @@
         </div>
 
         <div class="cat-image-box">
-            <div>
+            <!-- <div>
                 <label for="images">Ajouter des images:</label>
                 <input type="file" id="images" multiple (change)="onFileSelected($event)">
-            </div>
+            </div> -->
             <mat-form-field appearance="fill">
                 <mat-label>Catégories</mat-label>
                 <mat-select formControlName="categories" multiple panelClass="custom-select-panel">
@@ -39,7 +39,7 @@
 
 
 
-        <div>
+        <!-- <div>
             <h3>Images à ajouter:</h3>
             <div *ngFor="let image of uploadedImages; let i = index" style="display: flex; align-items: center; margin-bottom: 10px;">
                 <img [src]="image.url" alt="Image {{ i + 1 }}" style="max-width: 100px; max-height: 100px; margin-right: 10px;">
@@ -64,12 +64,12 @@
             </div>
             <div *ngIf="uploadError" style="color: red;">{{ uploadError }}</div>
             <div *ngIf="uploading">Traitement des images...</div>
-        </div>
+        </div> -->
 
-        <div *ngIf="mainImagePath">
+        <!-- <div *ngIf="mainImagePath">
             <p>Image principale sélectionnée :</p>
             <img [src]="mainImagePath.url" alt="mainImagePath.alt" class="main-thumb" />
-        </div>
+        </div> -->
 
         <div class="form-btn">
             <button type="submit" class="valid-btn" [disabled]="isSubmitDisabled()">Créer l'article</button>
